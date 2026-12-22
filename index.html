@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vanguri Technologies Pvt. Ltd. — Software, Web &amp; Cloud Engineering in Hyderabad</title>
+    <title>Vanguri Technologies Pvt. Ltd. — Software &amp; Digital Studio, Hyderabad</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <!-- Google Fonts: Instrument Serif (Editorial Display) + Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -17,18 +17,21 @@
             theme: {
                 extend: {
                     fontFamily: {
+                        serif: ['Instrument Serif', 'Georgia', 'serif'],
                         sans: ['Inter', 'system-ui', 'sans-serif'],
                         display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        paper: '#FAF9F6',
-                        ink: '#18181B',
-                        muted: '#52525B',
-                        forest: {
-                            DEFAULT: '#0F5132',
-                            hover: '#0B3D26',
-                            soft: '#EDF5F0',
+                        stonebg: '#F6F5F0',
+                        paper: '#FFFFFF',
+                        ink: '#151618',
+                        muted: '#57585B',
+                        line: '#E4E2DA',
+                        rust: {
+                            50: '#FDF4F0',
+                            100: '#FAE5DC',
+                            600: '#C84B28',
+                            700: '#A83B1D',
                         }
                     }
                 }
@@ -36,13 +39,12 @@
         }
     </script>
     <style>
-        /* Clean, understated human-crafted styling — zero gimmicks */
         body {
-            background-color: #FAF9F6;
-            color: #18181B;
+            background-color: #F6F5F0;
+            color: #151618;
         }
 
-        /* Subtle underline animation for editorial links */
+        /* Editorial hover line */
         .editorial-link {
             position: relative;
         }
@@ -75,168 +77,517 @@
         .faq-inner {
             overflow: hidden;
         }
+        .faq-plus {
+            transition: transform 0.25s ease;
+        }
         .faq-item.open .faq-plus {
             transform: rotate(45deg);
         }
-        .faq-plus {
-            transition: transform 0.24s ease;
+
+        /* Interactive estimator pills */
+        .est-option[aria-pressed="true"] {
+            background-color: #151618;
+            color: #FFFFFF;
+            border-color: #151618;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-forest selection:text-white overflow-x-hidden">
+<body class="antialiased selection:bg-rust-600 selection:text-white overflow-x-hidden">
 
-    <!-- Subtle Toast Notification -->
+    <!-- Subtle Toast Notification (replaces alert()) -->
     <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-[70] pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-        <div class="flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium shadow-lg">
+        <div class="flex items-center space-x-2.5 px-4 py-3 rounded-xl bg-ink text-white text-sm font-medium shadow-xl">
             <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
             <span id="toast-text">Copied</span>
         </div>
     </div>
 
-    <!-- ==================== 1. CLEAN STICKY HEADER ==================== -->
-    <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-zinc-200">
+    <!-- ==================== 1. MINIMAL STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-50 bg-stonebg/95 backdrop-blur-md border-b border-line">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="flex items-center justify-between h-18 py-4">
+            <div class="flex items-center justify-between h-18 py-3.5">
                 <!-- Brand Wordmark -->
                 <a href="#home" class="flex items-center space-x-3 group focus:outline-none">
-                    <div class="w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center font-display font-bold text-sm tracking-tight group-hover:bg-forest transition-colors">
-                        VT
+                    <div class="w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center font-serif italic text-xl tracking-tight group-hover:bg-rust-600 transition-colors">
+                        V
                     </div>
                     <div class="leading-tight">
-                        <span class="block font-display font-bold text-ink text-sm sm:text-base tracking-tight">
+                        <span class="block font-display font-bold text-ink text-sm sm:text-[15px] tracking-tight">
                             Vanguri Technologies
                         </span>
-                        <span class="block text-[11px] font-mono text-zinc-500">
-                            Pvt. Ltd. • Hyderabad
+                        <span class="block text-[11px] text-muted">
+                            Hyderabad, India
                         </span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-600" aria-label="Main Navigation">
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-muted" aria-label="Main Navigation">
+                    <a href="#work" class="editorial-link hover:text-ink transition-colors">Work</a>
                     <a href="#services" class="editorial-link hover:text-ink transition-colors">Services</a>
-                    <a href="#process" class="editorial-link hover:text-ink transition-colors">Process</a>
-                    <a href="#about" class="editorial-link hover:text-ink transition-colors">About</a>
-                    <a href="#faq" class="editorial-link hover:text-ink transition-colors">FAQ</a>
+                    <a href="#estimator" class="editorial-link hover:text-ink transition-colors">Planner</a>
+                    <a href="#studio" class="editorial-link hover:text-ink transition-colors">Studio</a>
                     <a href="#contact" class="editorial-link hover:text-ink transition-colors">Contact</a>
                 </nav>
 
                 <!-- Direct Actions -->
-                <div class="hidden md:flex items-center space-x-4">
-                    <a href="tel:+919392838272" class="text-sm font-mono text-zinc-700 hover:text-forest transition-colors">
-                        +91-9392838272
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="tel:+919392838272" class="text-sm font-medium text-ink hover:text-rust-600 transition-colors px-2">
+                        +91 93928 38272
                     </a>
-                    <a href="#contact" class="px-4 py-2 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium transition-colors">
-                        Start a project
+                    <a href="#contact" class="inline-flex items-center px-4 py-2.5 rounded-xl bg-ink hover:bg-rust-600 text-white text-sm font-medium transition-colors">
+                        <span>Start a Project</span>
                     </a>
                 </div>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-ink hover:bg-zinc-200/60 transition-colors focus:outline-none">
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-ink hover:bg-black/5 transition-colors">
                     <i id="menu-icon" data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-zinc-200 px-5 py-4 space-y-1">
-            <a href="#services" class="mobile-link block py-2.5 text-sm font-medium text-zinc-700 hover:text-forest">Services</a>
-            <a href="#process" class="mobile-link block py-2.5 text-sm font-medium text-zinc-700 hover:text-forest">Process</a>
-            <a href="#about" class="mobile-link block py-2.5 text-sm font-medium text-zinc-700 hover:text-forest">About</a>
-            <a href="#faq" class="mobile-link block py-2.5 text-sm font-medium text-zinc-700 hover:text-forest">FAQ</a>
-            <a href="#contact" class="mobile-link block py-2.5 text-sm font-medium text-zinc-700 hover:text-forest">Contact</a>
-            <div class="pt-3 mt-2 border-t border-zinc-100 flex items-center gap-3">
-                <a href="tel:+919392838272" class="flex-1 text-center py-2.5 rounded-lg bg-forest text-white text-sm font-medium">Call Now</a>
-                <a href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 rounded-lg border border-zinc-300 text-ink text-sm font-medium">WhatsApp</a>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-line px-5 py-4 space-y-1 shadow-lg">
+            <a href="#work" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stonebg">Selected Work</a>
+            <a href="#services" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stonebg">Services</a>
+            <a href="#estimator" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stonebg">Project Planner</a>
+            <a href="#studio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stonebg">Our Studio</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stonebg">Contact</a>
+            <div class="pt-3 mt-2 border-t border-line grid grid-cols-2 gap-2.5">
+                <a href="tel:+919392838272" class="text-center py-2.5 rounded-xl bg-ink text-white text-sm font-medium">Call Now</a>
+                <a href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 rounded-xl border border-line text-ink text-sm font-medium">WhatsApp</a>
             </div>
         </div>
     </header>
 
     <!-- ==================== 2. EDITORIAL HERO SECTION ==================== -->
-    <section id="home" class="pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-zinc-200">
+    <section id="home" class="pt-12 pb-16 sm:pt-20 sm:pb-24">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-                <!-- Left Column: Direct, Human Headline & CTA -->
-                <div class="lg:col-span-8 space-y-7">
-                    <p class="font-mono text-xs uppercase tracking-wider text-forest font-medium">
-                        Chengicherla, Hyderabad • Software &amp; Cloud Engineering
+            <!-- Top Editorial Statement -->
+            <div class="max-w-4xl">
+                <p class="text-xs sm:text-sm font-medium text-muted mb-5 flex items-center space-x-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                    <span>Accepting new web, mobile &amp; custom software projects • Chengicherla, Hyderabad</span>
+                </p>
+
+                <h1 class="font-serif text-5xl sm:text-6xl lg:text-[74px] text-ink leading-[1.03] tracking-tight">
+                    We build websites &amp; software that <span class="italic text-rust-600">actually work</span> for your business.
+                </h1>
+            </div>
+
+            <!-- Asymmetric Split Below Headline -->
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 mt-10 sm:mt-14 items-end">
+                <!-- Left Copy & CTAs -->
+                <div class="lg:col-span-5 space-y-7 pb-2">
+                    <p class="text-base sm:text-lg text-muted leading-relaxed">
+                        <strong class="font-semibold text-ink">Vanguri Technologies Pvt. Ltd.</strong> is an independent software and digital engineering studio in Hyderabad. You talk directly to the engineers building your product—no account managers, no bloated timelines, and 100% ownership of your code.
                     </p>
 
-                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.5rem] text-ink tracking-tight leading-[1.1]">
-                        We build dependable websites, mobile apps, and custom software for growing businesses.
-                    </h1>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#contact" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-ink hover:bg-rust-600 text-white text-sm font-medium transition-colors">
+                            <span>Book a Free 15-Min Call</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                        <a href="https://wa.me/919392838272?text=Hi%20Vanguri%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-3.5 rounded-xl bg-paper hover:bg-white border border-line hover:border-ink text-ink text-sm font-medium transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4 mr-2 text-emerald-700"></i>
+                            <span>WhatsApp Us</span>
+                        </a>
+                    </div>
 
-                    <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                        Vanguri Technologies Pvt. Ltd. is a Hyderabad-based engineering studio led by <strong class="font-semibold text-ink">Vanguri Sai Ganesh</strong>. We write clean, maintainable code, keep timelines honest, and stay available long after your product goes live.
+                    <!-- Subtle Real Facts Strip -->
+                    <div class="pt-6 border-t border-line grid grid-cols-3 gap-4">
+                        <div>
+                            <p class="font-serif text-3xl text-ink">2–6 wks</p>
+                            <p class="text-xs text-muted mt-0.5">Typical launch</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-ink">100%</p>
+                            <p class="text-xs text-muted mt-0.5">Code ownership</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-ink">Direct</p>
+                            <p class="text-xs text-muted mt-0.5">Founder-led team</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Studio Photo + Concrete Floating Note -->
+                <div class="lg:col-span-7">
+                    <div class="relative rounded-2xl overflow-hidden border border-line bg-paper shadow-sm">
+                        <img
+                            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80"
+                            alt="Software engineering collaboration at Vanguri Technologies"
+                            class="w-full h-[300px] sm:h-[380px] object-cover object-center"
+                            onerror="this.onerror=null; this.src='https://placehold.co/1200x760/E4E2DA/151618?text=Vanguri+Technologies+Studio';"
+                        >
+                        <!-- Minimal Floating Caption Bar -->
+                        <div class="bg-paper px-5 py-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-8 h-8 rounded-full bg-rust-50 text-rust-600 flex items-center justify-center font-display font-bold text-xs">VG</span>
+                                <div class="text-xs">
+                                    <p class="font-semibold text-ink">Led by Vanguri Sai Ganesh</p>
+                                    <p class="text-muted">V Building, RTC Colony, Chengicherla, Hyderabad</p>
+                                </div>
+                            </div>
+                            <a href="#work" class="text-xs font-semibold text-rust-600 hover:underline inline-flex items-center">
+                                <span>See what we build</span>
+                                <i data-lucide="arrow-down" class="w-3.5 h-3.5 ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SELECTED WORK / WHAT WE BUILD ==================== -->
+    <section id="work" class="py-20 sm:py-24 bg-paper border-y border-line">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div class="max-w-xl">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-rust-600 mb-3">What We Build</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+                        Practical digital products designed for everyday business use.
+                    </h2>
+                </div>
+                <p class="text-sm text-muted max-w-sm leading-relaxed">
+                    Whether you need a sharp company website, a customer mobile app, or a custom billing system, we keep the interface simple and the code solid.
+                </p>
+            </div>
+
+            <!-- 3 Concrete Case-Style Showcases -->
+            <div class="grid md:grid-cols-3 gap-7">
+                <!-- Showcase 1 -->
+                <article class="group flex flex-col rounded-2xl border border-line bg-stonebg/50 overflow-hidden hover:border-ink/40 transition-colors">
+                    <div class="overflow-hidden h-52 bg-stonebg">
+                        <img
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                            alt="Business billing and operations web dashboard"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x520/E4E2DA/151618?text=Operations+%26+Billing';"
+                        >
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-muted mb-2.5">
+                                <span class="font-semibold text-rust-600">Internal Software</span>
+                                <span>Web App • SQL</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-ink mb-2">
+                                GST Billing, Stock &amp; Staff Portals
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Replace scattered Excel sheets with one clean dashboard for orders, GST invoices, role-based staff logins, and daily sales exports.
+                            </p>
+                        </div>
+                        <button type="button" onclick="prefillAndScroll('Custom Business Software')" class="inline-flex items-center text-xs font-semibold text-ink hover:text-rust-600 transition-colors pt-2">
+                            <span>Build something similar</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Showcase 2 -->
+                <article class="group flex flex-col rounded-2xl border border-line bg-stonebg/50 overflow-hidden hover:border-ink/40 transition-colors">
+                    <div class="overflow-hidden h-52 bg-stonebg">
+                        <img
+                            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80"
+                            alt="Android and iOS mobile app interface"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x520/E4E2DA/151618?text=Mobile+Applications';"
+                        >
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-muted mb-2.5">
+                                <span class="font-semibold text-rust-600">Mobile Apps</span>
+                                <span>Android &amp; iOS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-ink mb-2">
+                                Customer Booking &amp; Delivery Apps
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Smooth Flutter and React Native apps with OTP sign-in, live order tracking, push alerts, and Play Store / App Store publishing.
+                            </p>
+                        </div>
+                        <button type="button" onclick="prefillAndScroll('Mobile App Engineering')" class="inline-flex items-center text-xs font-semibold text-ink hover:text-rust-600 transition-colors pt-2">
+                            <span>Build something similar</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1.5"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Showcase 3 -->
+                <article class="group flex flex-col rounded-2xl border border-line bg-stonebg/50 overflow-hidden hover:border-ink/40 transition-colors">
+                    <div class="overflow-hidden h-52 bg-stonebg">
+                        <img
+                            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                            alt="High-speed corporate website and cloud infrastructure"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x520/E4E2DA/151618?text=Web+%26+Cloud+Setup';"
+                        >
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-muted mb-2.5">
+                                <span class="font-semibold text-rust-600">Web &amp; Cloud</span>
+                                <span>SEO • HTTPS</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-ink mb-2">
+                                Company Websites &amp; Cloud Hosting
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                Fast-loading business websites connected to your custom domain, business email, WhatsApp lead routing, and automated cloud backups.
+                            </p>
+                        </div>
+                        <button type="button" onclick="prefillAndScroll('Web & Full-Stack Development')" class="inline-flex items-center text-xs font-semibold text-ink hover:text-rust-600 transition-colors pt-2">
+                            <span>Build something similar</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1.5"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES (BESPOKE EDITORIAL LIST) ==================== -->
+    <section id="services" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Sticky Intro -->
+                <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-rust-600">Capabilities</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+                        Six core things we do well.
+                    </h2>
+                    <p class="text-sm sm:text-base text-muted leading-relaxed">
+                        We don’t claim to do everything under the sun. We stick to modern web, mobile, custom software, and cloud engineering—and deliver them cleanly.
                     </p>
-
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#contact" class="inline-flex items-center px-6 py-3.5 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium transition-colors">
-                            <span>Discuss your project</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
-                        </a>
-                        <a href="https://wa.me/919392838272?text=Hello%20Vanguri%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-6 py-3.5 rounded-lg bg-white hover:bg-zinc-100 text-ink border border-zinc-300 text-sm font-medium transition-colors">
-                            <i data-lucide="message-circle" class="w-4 h-4 mr-2 text-forest"></i>
-                            <span>WhatsApp us</span>
-                        </a>
-                        <a href="#services" class="inline-flex items-center px-4 py-3.5 text-sm font-medium text-zinc-600 hover:text-ink transition-colors">
-                            <span>View services</span>
+                    <div class="pt-2">
+                        <a href="#estimator" class="inline-flex items-center text-sm font-semibold text-rust-600 hover:underline">
+                            <span>Estimate your timeline</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 ml-1.5"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Column: Structured Studio Info Card (Architectural Spec Style) -->
-                <div class="lg:col-span-4">
-                    <div class="bg-white border border-zinc-200 rounded-xl divide-y divide-zinc-200">
-                        <div class="p-5 flex items-center justify-between">
-                            <span class="font-mono text-xs uppercase tracking-wider text-zinc-500">Office Desk</span>
-                            <span class="inline-flex items-center text-xs font-medium text-forest">
-                                <span class="w-2 h-2 rounded-full bg-forest mr-2"></span>
-                                Hyderabad, TS
-                            </span>
+                <!-- Right Editorial Numbered Rows -->
+                <div class="lg:col-span-8 divide-y divide-line border-t border-b border-line">
+                    <!-- Row 01 -->
+                    <button type="button" onclick="openServiceModal(0)" class="w-full py-6 sm:py-7 text-left group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/70 px-3 -mx-3 rounded-xl transition-colors focus:outline-none">
+                        <div class="flex items-start space-x-5">
+                            <span class="font-serif italic text-2xl text-muted group-hover:text-rust-600 transition-colors pt-0.5">01</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-ink group-hover:text-rust-600 transition-colors">Web &amp; Full-Stack Development</h3>
+                                <p class="text-sm text-muted mt-1 max-w-lg">Corporate websites, SaaS platforms, customer portals, and REST APIs built with React, Next.js, Node.js, or Python.</p>
+                            </div>
                         </div>
+                        <span class="inline-flex items-center text-xs font-semibold text-ink shrink-0 sm:ml-4">
+                            <span>Details</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 text-muted group-hover:text-rust-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </span>
+                    </button>
 
-                        <div class="p-5 space-y-1">
-                            <p class="text-xs font-mono text-zinc-500">ADDRESS</p>
-                            <p class="text-sm text-ink leading-relaxed">
-                                V Building, RTC Colony, Chengicherla,<br>
-                                Hyderabad, Telangana, India
-                            </p>
+                    <!-- Row 02 -->
+                    <button type="button" onclick="openServiceModal(1)" class="w-full py-6 sm:py-7 text-left group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/70 px-3 -mx-3 rounded-xl transition-colors focus:outline-none">
+                        <div class="flex items-start space-x-5">
+                            <span class="font-serif italic text-2xl text-muted group-hover:text-rust-600 transition-colors pt-0.5">02</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-ink group-hover:text-rust-600 transition-colors">Mobile App Engineering</h3>
+                                <p class="text-sm text-muted mt-1 max-w-lg">Android and iOS apps built with Flutter or React Native, complete with backend sync, OTP login, and store launch.</p>
+                            </div>
                         </div>
+                        <span class="inline-flex items-center text-xs font-semibold text-ink shrink-0 sm:ml-4">
+                            <span>Details</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 text-muted group-hover:text-rust-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </span>
+                    </button>
 
-                        <div class="p-5 space-y-1">
-                            <p class="text-xs font-mono text-zinc-500">PHONE / WHATSAPP</p>
-                            <div class="flex items-center justify-between">
-                                <a href="tel:+919392838272" class="text-sm font-semibold text-ink hover:text-forest transition-colors">
-                                    +91-9392838272
-                                </a>
-                                <button type="button" onclick="copyText('+91-9392838272', 'Phone number')" class="text-xs font-mono text-zinc-500 hover:text-ink underline underline-offset-4">
-                                    Copy
-                                </button>
+                    <!-- Row 03 -->
+                    <button type="button" onclick="openServiceModal(2)" class="w-full py-6 sm:py-7 text-left group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/70 px-3 -mx-3 rounded-xl transition-colors focus:outline-none">
+                        <div class="flex items-start space-x-5">
+                            <span class="font-serif italic text-2xl text-muted group-hover:text-rust-600 transition-colors pt-0.5">03</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-ink group-hover:text-rust-600 transition-colors">Custom Business Software</h3>
+                                <p class="text-sm text-muted mt-1 max-w-lg">Tailored CRM, GST invoicing, inventory, and internal staff workflows designed around how your team works.</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center text-xs font-semibold text-ink shrink-0 sm:ml-4">
+                            <span>Details</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 text-muted group-hover:text-rust-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </span>
+                    </button>
+
+                    <!-- Row 04 -->
+                    <button type="button" onclick="openServiceModal(3)" class="w-full py-6 sm:py-7 text-left group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/70 px-3 -mx-3 rounded-xl transition-colors focus:outline-none">
+                        <div class="flex items-start space-x-5">
+                            <span class="font-serif italic text-2xl text-muted group-hover:text-rust-600 transition-colors pt-0.5">04</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-ink group-hover:text-rust-600 transition-colors">Cloud, Domains &amp; Hosting</h3>
+                                <p class="text-sm text-muted mt-1 max-w-lg">AWS/GCP server setup, custom domain DNS &amp; SSL configuration, Git CI/CD pipelines, and automated daily backups.</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center text-xs font-semibold text-ink shrink-0 sm:ml-4">
+                            <span>Details</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 text-muted group-hover:text-rust-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </span>
+                    </button>
+
+                    <!-- Row 05 -->
+                    <button type="button" onclick="openServiceModal(4)" class="w-full py-6 sm:py-7 text-left group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/70 px-3 -mx-3 rounded-xl transition-colors focus:outline-none">
+                        <div class="flex items-start space-x-5">
+                            <span class="font-serif italic text-2xl text-muted group-hover:text-rust-600 transition-colors pt-0.5">05</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-ink group-hover:text-rust-600 transition-colors">UI/UX &amp; Redesigns</h3>
+                                <p class="text-sm text-muted mt-1 max-w-lg">Refreshing outdated websites and apps into clean, mobile-friendly interfaces that build instant customer trust.</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center text-xs font-semibold text-ink shrink-0 sm:ml-4">
+                            <span>Details</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 text-muted group-hover:text-rust-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </span>
+                    </button>
+
+                    <!-- Row 06 -->
+                    <button type="button" onclick="openServiceModal(5)" class="w-full py-6 sm:py-7 text-left group flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/70 px-3 -mx-3 rounded-xl transition-colors focus:outline-none">
+                        <div class="flex items-start space-x-5">
+                            <span class="font-serif italic text-2xl text-muted group-hover:text-rust-600 transition-colors pt-0.5">06</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-ink group-hover:text-rust-600 transition-colors">Maintenance &amp; API Integrations</h3>
+                                <p class="text-sm text-muted mt-1 max-w-lg">Payment gateways (Razorpay/Stripe), WhatsApp APIs, bug fixes, and dependable ongoing support from Hyderabad.</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center text-xs font-semibold text-ink shrink-0 sm:ml-4">
+                            <span>Details</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 text-muted group-hover:text-rust-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE PROJECT PLANNER (ENGAGING & USEFUL) ==================== -->
+    <section id="estimator" class="py-20 sm:py-24 bg-paper border-y border-line">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-xs font-semibold uppercase tracking-widest text-rust-600 mb-3">Quick Project Planner</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+                    Not sure where to start? <span class="italic">Plan it in 15 seconds.</span>
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-3">
+                    Pick what you need below to get a realistic delivery timeline and send your brief directly to our team.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-line bg-stonebg/60 p-6 sm:p-10 space-y-8">
+                <!-- Step 1 -->
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-muted mb-3">1. What are you looking to build?</p>
+                    <div class="flex flex-wrap gap-2.5" id="est-type-group">
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="true" data-type="Business Website" data-weeks="2–3 Weeks" data-service="Web & Full-Stack Development" data-note="Responsive design, custom domain + SSL, WhatsApp/email leads, and Google SEO basics.">Business Website</button>
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="false" data-type="Web App / Portal" data-weeks="4–7 Weeks" data-service="Web & Full-Stack Development" data-note="User logins, admin dashboard, database backend, and cloud deployment.">Web App / Portal</button>
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="false" data-type="Mobile App (Android/iOS)" data-weeks="5–8 Weeks" data-service="Mobile App Engineering" data-note="Cross-platform Flutter/React Native app with API backend and store release support.">Mobile App (Android / iOS)</button>
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="false" data-type="Billing / Inventory Software" data-weeks="4–8 Weeks" data-service="Custom Business Software" data-note="Custom GST invoices, stock management, staff roles, and PDF/Excel reports.">Billing / Inventory Software</button>
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="false" data-type="Cloud, Domain & Fixes" data-weeks="3–7 Days" data-service="Cloud, Domains & Hosting" data-note="Domain DNS setup, HTTPS/SSL, server migration, or fixing an existing website/app.">Cloud, Domain &amp; Fixes</button>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-muted mb-3">2. When would you like to launch?</p>
+                    <div class="flex flex-wrap gap-2.5" id="est-urgency-group">
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="true" data-urgency="Within a month">Within a month</button>
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="false" data-urgency="1–3 months">1–3 months</button>
+                        <button type="button" class="est-option px-4 py-2.5 rounded-xl bg-paper border border-line text-sm font-medium text-ink hover:border-ink transition-colors" aria-pressed="false" data-urgency="Just exploring options">Just exploring options</button>
+                    </div>
+                </div>
+
+                <!-- Live Summary Bar -->
+                <div class="rounded-xl bg-paper border border-line p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-rust-600">Estimated Timeline:</span>
+                            <span id="est-weeks-output" class="font-display font-bold text-base text-ink">2–3 Weeks</span>
+                        </div>
+                        <p id="est-note-output" class="text-sm text-muted max-w-xl">
+                            Responsive design, custom domain + SSL, WhatsApp/email leads, and Google SEO basics.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" id="est-use-form-btn" class="px-5 py-3 rounded-xl bg-ink hover:bg-rust-600 text-white text-sm font-medium transition-colors">
+                            Use in Contact Form
+                        </button>
+                        <a id="est-whatsapp-btn" href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-3 rounded-xl border border-line hover:border-ink text-ink text-sm font-medium transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4 mr-1.5 text-emerald-700"></i>
+                            <span>WhatsApp Brief</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. STUDIO & FOUNDER (HUMAN STORY) ==================== -->
+    <section id="studio" class="py-20 sm:py-24 bg-ink text-white">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-rust-100/80">Our Studio</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl leading-tight">
+                        Built in Hyderabad, with <span class="italic text-rust-100">straight talk</span> and clean engineering.
+                    </h2>
+                    <p class="text-base text-stone-300 leading-relaxed">
+                        A lot of businesses have been burned by agencies that over-promise, disappear after taking an advance, or hand over slow websites that break in a month. We started <strong class="text-white font-semibold">Vanguri Technologies Pvt. Ltd.</strong> to work differently.
+                    </p>
+                    <p class="text-base text-stone-300 leading-relaxed">
+                        Led by <strong class="text-white font-semibold">Vanguri Sai Ganesh</strong> from our office in Chengicherla, Hyderabad, we show you real working previews every week, keep pricing transparent, and hand over every line of code and domain credential to you.
+                    </p>
+
+                    <div class="pt-4 grid sm:grid-cols-2 gap-5 border-t border-white/15 text-sm text-stone-300">
+                        <div>
+                            <p class="font-semibold text-white mb-1">Weekly Live Previews</p>
+                            <p class="text-xs text-stone-400 leading-relaxed">See real progress on your own phone and laptop every week—never left guessing.</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-white mb-1">In-Person or Online</p>
+                            <p class="text-xs text-stone-400 leading-relaxed">Meet us on WhatsApp, Google Meet, or drop by our Hyderabad office over coffee.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Founder Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-white/5 border border-white/10 p-7 sm:p-8 space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-rust-600 text-white font-serif italic text-2xl flex items-center justify-center shrink-0">
+                                VG
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">Vanguri Sai Ganesh</h3>
+                                <p class="text-xs text-stone-400">Founder &amp; Lead Engineer</p>
                             </div>
                         </div>
 
-                        <div class="p-5 space-y-1">
-                            <p class="text-xs font-mono text-zinc-500">EMAIL</p>
-                            <div class="flex items-center justify-between gap-2">
-                                <a href="mailto:info@vanguritechnologies.com" class="text-sm text-ink hover:text-forest transition-colors truncate">
-                                    info@vanguritechnologies.com
-                                </a>
-                                <button type="button" onclick="copyText('info@vanguritechnologies.com', 'Email')" class="text-xs font-mono text-zinc-500 hover:text-ink underline underline-offset-4 shrink-0">
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
+                        <blockquote class="font-serif italic text-2xl text-stone-100 leading-snug">
+                            “Your website or app shouldn’t feel like a headache. We build it cleanly, explain everything in plain language, and stay reachable whenever you need us.”
+                        </blockquote>
 
-                        <div class="p-5 flex items-center justify-between text-xs font-medium text-zinc-600">
-                            <a href="https://github.com/saiganeshvg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center hover:text-ink transition-colors">
+                        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3 text-xs font-medium">
+                            <a href="https://github.com/saiganeshvg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
                                 <i data-lucide="github" class="w-3.5 h-3.5 mr-1.5"></i>
-                                <span>github.com/saiganeshvg</span>
+                                <span>GitHub</span>
                             </a>
-                            <a href="https://www.linkedin.com/in/saiganeshvg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center hover:text-ink transition-colors">
+                            <a href="https://www.linkedin.com/in/saiganeshvg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors">
                                 <i data-lucide="linkedin" class="w-3.5 h-3.5 mr-1.5"></i>
                                 <span>LinkedIn</span>
                             </a>
+                            <a href="tel:+919392838272" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-rust-600 hover:bg-rust-700 text-white transition-colors">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 mr-1.5"></i>
+                                <span>+91-9392838272</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -244,309 +595,70 @@
         </div>
     </section>
 
-    <!-- ==================== 3. SERVICES (NUMBERED EDITORIAL INDEX) ==================== -->
-    <section id="services" class="py-20 sm:py-28 bg-white border-b border-zinc-200">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="grid lg:grid-cols-12 gap-8 mb-14 items-end">
-                <div class="lg:col-span-7 space-y-3">
-                    <p class="font-mono text-xs uppercase tracking-wider text-forest font-medium">What We Do</p>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
-                        Practical engineering across web, mobile, and cloud.
-                    </h2>
-                </div>
-                <div class="lg:col-span-5">
-                    <p class="text-sm sm:text-base text-muted leading-relaxed">
-                        No bloated packages. Select any service below to see exact deliverables and typical timelines.
-                    </p>
-                </div>
+    <!-- ==================== 7. SIMPLE FAQ ==================== -->
+    <section id="faq" class="py-20 sm:py-24 bg-stonebg border-b border-line">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8">
+            <div class="mb-12">
+                <p class="text-xs font-semibold uppercase tracking-widest text-rust-600 mb-3">Common Questions</p>
+                <h2 class="font-serif text-4xl text-ink">Straight answers before we start.</h2>
             </div>
 
-            <!-- Clean Hairline-Separated Service Rows -->
-            <div class="border-t border-zinc-200 divide-y divide-zinc-200">
-                <!-- Service 01 -->
-                <button type="button" onclick="openServiceModal(0)" class="group w-full text-left py-7 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-6 items-start hover:bg-paper/80 px-3 -mx-3 rounded-lg transition-colors focus:outline-none">
-                    <span class="md:col-span-1 font-mono text-xs text-zinc-400 pt-1">01</span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-semibold text-lg sm:text-xl text-ink group-hover:text-forest transition-colors">
-                            Web &amp; Full-Stack Development
-                        </h3>
-                        <span class="inline-block mt-1 font-mono text-xs text-zinc-500">2–6 weeks</span>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-                        Fast company websites, customer portals, admin panels, and full-stack web apps with clean backend APIs and databases.
-                    </p>
-                    <div class="md:col-span-2 flex md:justify-end items-center text-sm font-medium text-ink group-hover:text-forest">
-                        <span>View scope</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                    </div>
-                </button>
-
-                <!-- Service 02 -->
-                <button type="button" onclick="openServiceModal(1)" class="group w-full text-left py-7 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-6 items-start hover:bg-paper/80 px-3 -mx-3 rounded-lg transition-colors focus:outline-none">
-                    <span class="md:col-span-1 font-mono text-xs text-zinc-400 pt-1">02</span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-semibold text-lg sm:text-xl text-ink group-hover:text-forest transition-colors">
-                            Mobile App Engineering
-                        </h3>
-                        <span class="inline-block mt-1 font-mono text-xs text-zinc-500">4–8 weeks</span>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-                        Android and iOS mobile apps connected to real-time cloud backends, push notifications, and secure user accounts.
-                    </p>
-                    <div class="md:col-span-2 flex md:justify-end items-center text-sm font-medium text-ink group-hover:text-forest">
-                        <span>View scope</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                    </div>
-                </button>
-
-                <!-- Service 03 -->
-                <button type="button" onclick="openServiceModal(2)" class="group w-full text-left py-7 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-6 items-start hover:bg-paper/80 px-3 -mx-3 rounded-lg transition-colors focus:outline-none">
-                    <span class="md:col-span-1 font-mono text-xs text-zinc-400 pt-1">03</span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-semibold text-lg sm:text-xl text-ink group-hover:text-forest transition-colors">
-                            Cloud, Domains &amp; Hosting Setup
-                        </h3>
-                        <span class="inline-block mt-1 font-mono text-xs text-zinc-500">1–3 weeks</span>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-                        Server migrations, AWS/Azure/GCP deployments, custom domain DNS &amp; SSL setup, automated backups, and CI/CD pipelines.
-                    </p>
-                    <div class="md:col-span-2 flex md:justify-end items-center text-sm font-medium text-ink group-hover:text-forest">
-                        <span>View scope</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                    </div>
-                </button>
-
-                <!-- Service 04 -->
-                <button type="button" onclick="openServiceModal(3)" class="group w-full text-left py-7 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-6 items-start hover:bg-paper/80 px-3 -mx-3 rounded-lg transition-colors focus:outline-none">
-                    <span class="md:col-span-1 font-mono text-xs text-zinc-400 pt-1">04</span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-semibold text-lg sm:text-xl text-ink group-hover:text-forest transition-colors">
-                            Custom Business Software
-                        </h3>
-                        <span class="inline-block mt-1 font-mono text-xs text-zinc-500">4–10 weeks</span>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-                        Internal billing, inventory, CRM, and workflow tools built specifically around how your staff actually works.
-                    </p>
-                    <div class="md:col-span-2 flex md:justify-end items-center text-sm font-medium text-ink group-hover:text-forest">
-                        <span>View scope</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                    </div>
-                </button>
-
-                <!-- Service 05 -->
-                <button type="button" onclick="openServiceModal(4)" class="group w-full text-left py-7 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-6 items-start hover:bg-paper/80 px-3 -mx-3 rounded-lg transition-colors focus:outline-none">
-                    <span class="md:col-span-1 font-mono text-xs text-zinc-400 pt-1">05</span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-semibold text-lg sm:text-xl text-ink group-hover:text-forest transition-colors">
-                            UI/UX &amp; Interface Design
-                        </h3>
-                        <span class="inline-block mt-1 font-mono text-xs text-zinc-500">1–3 weeks</span>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-                        Clear wireframes, mobile-first layouts, and clickable Figma prototypes designed for real usability instead of clutter.
-                    </p>
-                    <div class="md:col-span-2 flex md:justify-end items-center text-sm font-medium text-ink group-hover:text-forest">
-                        <span>View scope</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                    </div>
-                </button>
-
-                <!-- Service 06 -->
-                <button type="button" onclick="openServiceModal(5)" class="group w-full text-left py-7 sm:py-8 grid md:grid-cols-12 gap-4 md:gap-6 items-start hover:bg-paper/80 px-3 -mx-3 rounded-lg transition-colors focus:outline-none">
-                    <span class="md:col-span-1 font-mono text-xs text-zinc-400 pt-1">06</span>
-                    <div class="md:col-span-4">
-                        <h3 class="font-display font-semibold text-lg sm:text-xl text-ink group-hover:text-forest transition-colors">
-                            Maintenance, APIs &amp; Support
-                        </h3>
-                        <span class="inline-block mt-1 font-mono text-xs text-zinc-500">Monthly / On-demand</span>
-                    </div>
-                    <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-                        Bug fixes, payment/WhatsApp/CRM integrations, security patches, and dependable ongoing support from our Hyderabad team.
-                    </p>
-                    <div class="md:col-span-2 flex md:justify-end items-center text-sm font-medium text-ink group-hover:text-forest">
-                        <span>View scope</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. HOW WE WORK (SIMPLE 4-STEP GRID) ==================== -->
-    <section id="process" class="py-20 sm:py-28 border-b border-zinc-200">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="max-w-2xl space-y-3 mb-14">
-                <p class="font-mono text-xs uppercase tracking-wider text-forest font-medium">How We Work</p>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
-                    Straightforward delivery, with no surprises.
-                </h2>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="border-t-2 border-ink pt-5 space-y-2.5">
-                    <p class="font-mono text-xs text-forest font-medium">STEP 01</p>
-                    <h3 class="font-display font-semibold text-lg text-ink">Scope &amp; Estimate</h3>
-                    <p class="text-sm text-muted leading-relaxed">
-                        We sit down (on a call or at our Chengicherla office), understand your exact need, and share a clear timeline and fixed estimate.
-                    </p>
-                </div>
-
-                <div class="border-t-2 border-zinc-300 pt-5 space-y-2.5">
-                    <p class="font-mono text-xs text-zinc-500 font-medium">STEP 02</p>
-                    <h3 class="font-display font-semibold text-lg text-ink">Weekly Builds</h3>
-                    <p class="text-sm text-muted leading-relaxed">
-                        You see real working progress every week on a staging link—so adjustments happen early, not at the very end.
-                    </p>
-                </div>
-
-                <div class="border-t-2 border-zinc-300 pt-5 space-y-2.5">
-                    <p class="font-mono text-xs text-zinc-500 font-medium">STEP 03</p>
-                    <h3 class="font-display font-semibold text-lg text-ink">Testing &amp; Go-Live</h3>
-                    <p class="text-sm text-muted leading-relaxed">
-                        We test on real mobile devices, configure your domain and SSL, and handle a smooth production deployment.
-                    </p>
-                </div>
-
-                <div class="border-t-2 border-zinc-300 pt-5 space-y-2.5">
-                    <p class="font-mono text-xs text-zinc-500 font-medium">STEP 04</p>
-                    <h3 class="font-display font-semibold text-lg text-ink">Full Handover</h3>
-                    <p class="text-sm text-muted leading-relaxed">
-                        You get 100% ownership of the source code and cloud accounts, backed by our direct support whenever you need updates.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. ABOUT & FOUNDER NOTE ==================== -->
-    <section id="about" class="py-20 sm:py-28 bg-white border-b border-zinc-200">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-7 space-y-5">
-                    <p class="font-mono text-xs uppercase tracking-wider text-forest font-medium">About the Studio</p>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight leading-tight">
-                        Direct access to the engineers building your product.
-                    </h2>
-                    <div class="space-y-4 text-base text-muted leading-relaxed pt-1">
-                        <p>
-                            Many businesses struggle with agencies that pass projects to junior freelancers or disappear after launch. At <strong class="text-ink font-semibold">Vanguri Technologies Pvt. Ltd.</strong>, you talk directly with the people designing and writing your software.
-                        </p>
-                        <p>
-                            Founded and led by <strong class="text-ink font-semibold">Vanguri Sai Ganesh</strong> in Chengicherla, Hyderabad, we focus on building reliable, fast, and easy-to-maintain systems—whether it’s a clean company website, an internal ERP tool, or a full-stack mobile application.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Right Column: Plain-Spoken Studio Facts -->
-                <div class="lg:col-span-5">
-                    <div class="bg-paper border border-zinc-200 rounded-xl p-6 sm:p-8 space-y-6">
-                        <h3 class="font-display font-semibold text-base text-ink border-b border-zinc-200 pb-3">
-                            What you can expect from us
-                        </h3>
-                        <ul class="space-y-4 text-sm text-muted">
-                            <li class="flex items-start space-x-3">
-                                <i data-lucide="check" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
-                                <span><strong class="text-ink font-medium">100% code ownership</strong> — Git repositories, domains, and cloud accounts stay under your name.</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <i data-lucide="check" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
-                                <span><strong class="text-ink font-medium">Honest pricing</strong> — Clear scope before we start, with no surprise maintenance lock-ins.</span>
-                            </li>
-                            <li class="flex items-start space-x-3">
-                                <i data-lucide="check" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
-                                <span><strong class="text-ink font-medium">Local accountability</strong> — Visit us in Chengicherla, Hyderabad or call us directly anytime.</span>
-                            </li>
-                        </ul>
-
-                        <div class="pt-4 border-t border-zinc-200 flex items-center justify-between text-xs font-mono text-zinc-600">
-                            <span>FOUNDER: VANGURI SAI GANESH</span>
-                            <div class="flex items-center space-x-3">
-                                <a href="https://github.com/saiganeshvg" target="_blank" rel="noopener noreferrer" class="hover:text-forest underline underline-offset-4">GitHub</a>
-                                <a href="https://www.linkedin.com/in/saiganeshvg" target="_blank" rel="noopener noreferrer" class="hover:text-forest underline underline-offset-4">LinkedIn</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. MINIMALIST FAQ ==================== -->
-    <section id="faq" class="py-20 sm:py-28 border-b border-zinc-200">
-        <div class="max-w-4xl mx-auto px-5 sm:px-8">
-            <div class="space-y-3 mb-12">
-                <p class="font-mono text-xs uppercase tracking-wider text-forest font-medium">FAQ</p>
-                <h2 class="font-display font-bold text-3xl text-ink tracking-tight">
-                    Common questions
-                </h2>
-            </div>
-
-            <div class="border-t border-zinc-200 divide-y divide-zinc-200" id="faq-accordion">
+            <div class="divide-y divide-line border-t border-b border-line" id="faq-accordion">
                 <!-- FAQ 1 -->
-                <div class="faq-item open py-5">
-                    <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 focus:outline-none">
-                        <span class="font-display font-semibold text-base sm:text-lg text-ink">
-                            How long does a typical website or software project take?
-                        </span>
-                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-zinc-500 shrink-0"></i>
+                <div class="faq-item open">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between py-5 text-left gap-4 focus:outline-none">
+                        <span class="font-display font-semibold text-base text-ink">How much does a website or app typically cost?</span>
+                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-muted shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="faq-inner">
-                            <p class="pt-3 pr-8 text-sm sm:text-base text-muted leading-relaxed">
-                                A clean business website usually takes 2 to 3 weeks. Custom web applications, mobile apps, or internal ERP/billing tools generally take 4 to 10 weeks depending on the features and third-party integrations.
+                            <p class="pb-5 text-sm text-muted leading-relaxed">
+                                Pricing depends on scope—not guesswork. After a quick 15-minute call or WhatsApp chat about your requirements, we send a clear fixed quote with milestone payments and zero surprise fees.
                             </p>
                         </div>
                     </div>
                 </div>
 
                 <!-- FAQ 2 -->
-                <div class="faq-item py-5">
-                    <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 focus:outline-none">
-                        <span class="font-display font-semibold text-base sm:text-lg text-ink">
-                            Do you handle domain connection, hosting, and SSL setup?
-                        </span>
-                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-zinc-500 shrink-0"></i>
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between py-5 text-left gap-4 focus:outline-none">
+                        <span class="font-display font-semibold text-base text-ink">Do you handle domains, hosting, and SSL setup?</span>
+                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-muted shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="faq-inner">
-                            <p class="pt-3 pr-8 text-sm sm:text-base text-muted leading-relaxed">
-                                Yes. We take care of cloud deployment, DNS records (A and CNAME), HTTPS/SSL certificates, and business email setup so everything works cleanly under your domain.
+                            <p class="pb-5 text-sm text-muted leading-relaxed">
+                                Yes. We set up your custom domain DNS records, HTTPS/SSL security, cloud hosting, and Git deployments so everything goes live smoothly under your own account.
                             </p>
                         </div>
                     </div>
                 </div>
 
                 <!-- FAQ 3 -->
-                <div class="faq-item py-5">
-                    <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 focus:outline-none">
-                        <span class="font-display font-semibold text-base sm:text-lg text-ink">
-                            Can we meet in person at your Hyderabad office?
-                        </span>
-                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-zinc-500 shrink-0"></i>
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between py-5 text-left gap-4 focus:outline-none">
+                        <span class="font-display font-semibold text-base text-ink">Can we meet in person in Hyderabad?</span>
+                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-muted shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="faq-inner">
-                            <p class="pt-3 pr-8 text-sm sm:text-base text-muted leading-relaxed">
-                                Definitely. Our office is at V Building, RTC Colony, Chengicherla, Hyderabad, Telangana. Give us a quick call or WhatsApp message at <a href="tel:+919392838272" class="text-forest font-medium underline underline-offset-4">+91-9392838272</a> to schedule a visit (Mon–Sat, 9:30 AM – 6:30 PM).
+                            <p class="pb-5 text-sm text-muted leading-relaxed">
+                                Of course. Our office is at V Building, RTC Colony, Chengicherla, Hyderabad, Telangana. Just call or WhatsApp <a href="tel:+919392838272" class="text-rust-600 font-semibold hover:underline">+91-9392838272</a> beforehand so we’re available for you.
                             </p>
                         </div>
                     </div>
                 </div>
 
                 <!-- FAQ 4 -->
-                <div class="faq-item py-5">
-                    <button type="button" class="faq-trigger w-full flex items-center justify-between text-left gap-4 focus:outline-none">
-                        <span class="font-display font-semibold text-base sm:text-lg text-ink">
-                            Will we own the source code after the project is finished?
-                        </span>
-                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-zinc-500 shrink-0"></i>
+                <div class="faq-item">
+                    <button type="button" class="faq-trigger w-full flex items-center justify-between py-5 text-left gap-4 focus:outline-none">
+                        <span class="font-display font-semibold text-base text-ink">Will I own the source code after delivery?</span>
+                        <i data-lucide="plus" class="faq-plus w-5 h-5 text-muted shrink-0"></i>
                     </button>
                     <div class="faq-content">
                         <div class="faq-inner">
-                            <p class="pt-3 pr-8 text-sm sm:text-base text-muted leading-relaxed">
-                                Yes, 100%. Once completed, the full codebase, documentation, and hosting credentials belong completely to your company with zero vendor lock-in.
+                            <p class="pb-5 text-sm text-muted leading-relaxed">
+                                100% yes. Every repository, design asset, and hosting account stays in your name with zero lock-in.
                             </p>
                         </div>
                     </div>
@@ -555,112 +667,102 @@
         </div>
     </section>
 
-    <!-- ==================== 7. CONTACT SECTION ==================== -->
-    <section id="contact" class="py-20 sm:py-28 bg-white">
+    <!-- ==================== 8. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-paper">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
             <div class="grid lg:grid-cols-12 gap-12 items-start">
-
-                <!-- Left Column: Direct Details -->
+                <!-- Left Info -->
                 <div class="lg:col-span-5 space-y-8">
-                    <div class="space-y-3">
-                        <p class="font-mono text-xs uppercase tracking-wider text-forest font-medium">Contact</p>
-                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
-                            Let’s talk about what you’re building.
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-widest text-rust-600 mb-3">Get in Touch</p>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+                            Tell us what you’re building.
                         </h2>
-                        <p class="text-sm sm:text-base text-muted leading-relaxed">
-                            Fill out the short form, or reach out directly over phone, WhatsApp, or email. We usually respond the same business day.
+                        <p class="text-sm sm:text-base text-muted mt-3 leading-relaxed">
+                            Drop a message here or reach out directly on WhatsApp or phone. We usually reply within a couple of hours during business days.
                         </p>
                     </div>
 
-                    <div class="space-y-5 border-t border-zinc-200 pt-6 text-sm">
+                    <div class="space-y-5 text-sm border-t border-line pt-6">
                         <div>
-                            <p class="font-mono text-xs text-zinc-500 mb-1">OFFICE ADDRESS</p>
-                            <p class="text-ink leading-relaxed">
-                                V Building, RTC Colony, Chengicherla,<br>
-                                Hyderabad, Telangana, India
-                            </p>
-                            <a href="https://maps.google.com/?q=V+Building,+RTC+Colony,+Chengicherla,+Hyderabad,+Telangana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-1.5 text-xs font-medium text-forest hover:underline underline-offset-4">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Phone &amp; WhatsApp</p>
+                            <div class="flex items-center space-x-3">
+                                <a href="tel:+919392838272" class="font-display font-bold text-lg text-ink hover:text-rust-600 transition-colors">+91-9392838272</a>
+                                <button type="button" onclick="copyText('+91-9392838272', 'Phone number')" class="text-xs px-2.5 py-1 rounded-md bg-stonebg hover:bg-line text-ink font-medium transition-colors">Copy</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Email</p>
+                            <div class="flex items-center space-x-3">
+                                <a href="mailto:info@vanguritechnologies.com" class="font-medium text-ink hover:text-rust-600 transition-colors">info@vanguritechnologies.com</a>
+                                <button type="button" onclick="copyText('info@vanguritechnologies.com', 'Email')" class="text-xs px-2.5 py-1 rounded-md bg-stonebg hover:bg-line text-ink font-medium transition-colors">Copy</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-muted mb-1">Office</p>
+                            <p class="text-ink leading-relaxed">V Building, RTC Colony, Chengicherla, Hyderabad, Telangana, India</p>
+                            <a href="https://maps.google.com/?q=V+Building,+RTC+Colony,+Chengicherla,+Hyderabad,+Telangana" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-1.5 text-xs font-semibold text-rust-600 hover:underline">
                                 <span>Open in Google Maps</span>
-                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 ml-0.5"></i>
+                                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 ml-1"></i>
                             </a>
-                        </div>
-
-                        <div>
-                            <p class="font-mono text-xs text-zinc-500 mb-1">PHONE &amp; WHATSAPP</p>
-                            <div class="flex items-center gap-4">
-                                <a href="tel:+919392838272" class="font-semibold text-ink hover:text-forest transition-colors">+91-9392838272</a>
-                                <button type="button" onclick="copyText('+91-9392838272', 'Phone number')" class="text-xs font-mono text-zinc-500 hover:text-ink underline underline-offset-4">Copy</button>
-                                <a href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-forest hover:underline underline-offset-4">WhatsApp →</a>
-                            </div>
-                        </div>
-
-                        <div>
-                            <p class="font-mono text-xs text-zinc-500 mb-1">EMAIL</p>
-                            <div class="flex items-center gap-4">
-                                <a href="mailto:info@vanguritechnologies.com" class="font-medium text-ink hover:text-forest transition-colors">info@vanguritechnologies.com</a>
-                                <button type="button" onclick="copyText('info@vanguritechnologies.com', 'Email')" class="text-xs font-mono text-zinc-500 hover:text-ink underline underline-offset-4">Copy</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <p class="font-mono text-xs text-zinc-500 mb-1">HOURS</p>
-                            <p class="text-muted">Monday – Saturday, 9:30 AM – 6:30 PM IST</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Clean Form -->
+                <!-- Right Form -->
                 <div class="lg:col-span-7">
-                    <div class="bg-paper border border-zinc-200 rounded-xl p-6 sm:p-9">
-                        <div id="form-feedback" class="hidden mb-6 p-4 rounded-lg border text-sm"></div>
+                    <div class="rounded-2xl bg-stonebg border border-line p-6 sm:p-10">
+                        <div id="form-feedback" class="hidden mb-6 p-4 rounded-xl border text-sm"></div>
 
                         <form id="inquiry-form" class="space-y-5" novalidate>
                             <div class="grid sm:grid-cols-2 gap-5">
                                 <div>
-                                    <label for="name" class="block text-sm font-medium text-ink mb-1.5">Your Name *</label>
-                                    <input type="text" id="name" name="name" required placeholder="Full name"
-                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-ink text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest transition-colors">
+                                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Your Name *</label>
+                                    <input type="text" id="name" name="name" required placeholder="e.g. Rajesh Kumar"
+                                        class="w-full px-4 py-3 rounded-xl bg-paper border border-line text-ink text-sm focus:outline-none focus:border-ink transition-colors">
                                     <p id="error-name" class="hidden mt-1 text-xs text-red-600"></p>
                                 </div>
 
                                 <div>
-                                    <label for="contactInfo" class="block text-sm font-medium text-ink mb-1.5">Phone or Email *</label>
-                                    <input type="text" id="contactInfo" name="contactInfo" required placeholder="+91 9876543210 or email"
-                                        class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-ink text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest transition-colors">
+                                    <label for="contactInfo" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Phone or Email *</label>
+                                    <input type="text" id="contactInfo" name="contactInfo" required placeholder="+91 98765 43210"
+                                        class="w-full px-4 py-3 rounded-xl bg-paper border border-line text-ink text-sm focus:outline-none focus:border-ink transition-colors">
                                     <p id="error-contact" class="hidden mt-1 text-xs text-red-600"></p>
                                 </div>
                             </div>
 
                             <div>
-                                <label for="service" class="block text-sm font-medium text-ink mb-1.5">What do you need help with? *</label>
+                                <label for="service" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">What do you need? *</label>
                                 <select id="service" name="service" required
-                                    class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-ink text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest transition-colors">
+                                    class="w-full px-4 py-3 rounded-xl bg-paper border border-line text-ink text-sm focus:outline-none focus:border-ink transition-colors">
                                     <option value="">Select a service...</option>
                                     <option value="Web & Full-Stack Development">Web &amp; Full-Stack Development</option>
                                     <option value="Mobile App Engineering">Mobile App Engineering</option>
-                                    <option value="Cloud, Domains & Hosting Setup">Cloud, Domains &amp; Hosting Setup</option>
                                     <option value="Custom Business Software">Custom Business Software</option>
-                                    <option value="UI/UX & Interface Design">UI/UX &amp; Interface Design</option>
-                                    <option value="Maintenance, APIs & Support">Maintenance, APIs &amp; Support</option>
+                                    <option value="Cloud, Domains & Hosting">Cloud, Domains &amp; Hosting</option>
+                                    <option value="UI/UX & Redesigns">UI/UX &amp; Redesigns</option>
+                                    <option value="Maintenance & API Integrations">Maintenance &amp; API Integrations</option>
                                 </select>
                                 <p id="error-service" class="hidden mt-1 text-xs text-red-600"></p>
                             </div>
 
                             <div>
-                                <label for="message" class="block text-sm font-medium text-ink mb-1.5">Project Details *</label>
-                                <textarea id="message" name="message" rows="4" required placeholder="Briefly describe your project, goals, or timeline..."
-                                    class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 text-ink text-sm focus:outline-none focus:border-forest focus:ring-1 focus:ring-forest transition-colors"></textarea>
+                                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Project Details *</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Share a quick note about what you want to build..."
+                                    class="w-full px-4 py-3 rounded-xl bg-paper border border-line text-ink text-sm focus:outline-none focus:border-ink transition-colors"></textarea>
                                 <p id="error-message" class="hidden mt-1 text-xs text-red-600"></p>
                             </div>
 
                             <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <button type="submit" class="inline-flex items-center px-6 py-3 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium transition-colors">
-                                    <span>Send inquiry</span>
+                                <button type="submit" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-ink hover:bg-rust-600 text-white text-sm font-medium transition-colors">
+                                    <span>Send Inquiry</span>
                                     <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
                                 </button>
 
-                                <a id="whatsapp-compose-link" href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-3 rounded-lg bg-white hover:bg-zinc-100 text-ink border border-zinc-300 text-sm font-medium transition-colors">
-                                    <i data-lucide="message-circle" class="w-4 h-4 mr-2 text-forest"></i>
+                                <a id="whatsapp-compose-link" href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-3.5 rounded-xl bg-paper hover:bg-white border border-line hover:border-ink text-ink text-sm font-medium transition-colors">
+                                    <i data-lucide="message-circle" class="w-4 h-4 mr-2 text-emerald-700"></i>
                                     <span>Send via WhatsApp</span>
                                 </a>
                             </div>
@@ -671,15 +773,15 @@
         </div>
     </section>
 
-    <!-- ==================== SERVICE SCOPE MODAL ==================== -->
-    <div id="service-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-[2px] opacity-0 transition-opacity duration-200" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div id="service-modal-panel" class="w-full max-w-lg rounded-xl bg-white p-6 sm:p-8 border border-zinc-200 shadow-2xl transform scale-95 transition-transform duration-200">
-            <div class="flex items-start justify-between gap-4 pb-4 border-b border-zinc-200">
+    <!-- ==================== SERVICE DETAILS MODAL ==================== -->
+    <div id="service-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-[2px] opacity-0 transition-opacity duration-200" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div id="service-modal-panel" class="w-full max-w-lg rounded-2xl bg-paper p-6 sm:p-8 border border-line shadow-2xl transform scale-95 transition-transform duration-200">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-line">
                 <div>
-                    <p id="modal-timeline" class="font-mono text-xs text-forest uppercase tracking-wider mb-1">Timeline</p>
-                    <h3 id="modal-title" class="font-display font-bold text-xl text-ink">Service Title</h3>
+                    <p id="modal-timeline" class="text-xs font-semibold uppercase tracking-wider text-rust-600 mb-1">Timeline</p>
+                    <h3 id="modal-title" class="font-serif text-3xl text-ink">Service Title</h3>
                 </div>
-                <button type="button" onclick="closeServiceModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-zinc-400 hover:text-ink hover:bg-zinc-100 transition-colors">
+                <button type="button" onclick="closeServiceModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-stonebg transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -687,64 +789,41 @@
             <div class="py-5 space-y-5">
                 <p id="modal-desc" class="text-sm text-muted leading-relaxed"></p>
                 <div>
-                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-500 mb-3">What’s Included</h4>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">What’s Included</h4>
                     <ul id="modal-deliverables" class="space-y-2.5 text-sm text-ink"></ul>
                 </div>
             </div>
 
-            <div class="pt-4 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-end gap-3">
-                <button type="button" onclick="closeServiceModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-zinc-300 text-ink hover:bg-zinc-50 text-sm font-medium transition-colors">
+            <div class="pt-4 border-t border-line flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button type="button" onclick="closeServiceModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-line text-ink hover:bg-stonebg text-sm font-medium transition-colors">
                     Close
                 </button>
-                <button type="button" id="modal-quote-btn" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-forest hover:bg-forest-hover text-white text-sm font-medium transition-colors">
-                    <span>Inquire about this service</span>
+                <button type="button" id="modal-quote-btn" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-ink hover:bg-rust-600 text-white text-sm font-medium transition-colors">
+                    <span>Request a Quote</span>
                     <i data-lucide="arrow-right" class="w-4 h-4 ml-1.5"></i>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== 8. CLEAN EDITORIAL FOOTER ==================== -->
-    <footer class="bg-ink text-zinc-400 py-14">
+    <!-- ==================== 9. CLEAN FOOTER ==================== -->
+    <footer class="bg-stonebg border-t border-line py-12 text-sm text-muted">
         <div class="max-w-6xl mx-auto px-5 sm:px-8">
-            <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-zinc-800">
-                <div class="md:col-span-5 space-y-3">
-                    <div class="flex items-center space-x-2.5">
-                        <div class="w-7 h-7 rounded bg-forest text-white flex items-center justify-center font-display font-bold text-xs">VT</div>
-                        <span class="font-display font-semibold text-white text-base">Vanguri Technologies Pvt. Ltd.</span>
-                    </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed max-w-sm">
-                        Software, web, mobile, and cloud engineering studio led by Vanguri Sai Ganesh in Chengicherla, Hyderabad.
-                    </p>
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-line">
+                <div>
+                    <span class="font-display font-bold text-ink text-base">Vanguri Technologies Pvt. Ltd.</span>
+                    <p class="text-xs text-muted mt-1">V Building, RTC Colony, Chengicherla, Hyderabad, Telangana • +91-9392838272</p>
                 </div>
-
-                <div class="md:col-span-3 space-y-2.5 text-sm">
-                    <p class="font-mono text-xs uppercase tracking-wider text-zinc-500">Navigation</p>
-                    <ul class="space-y-2">
-                        <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
-                        <li><a href="#process" class="hover:text-white transition-colors">Process</a></li>
-                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
-                        <li><a href="#faq" class="hover:text-white transition-colors">FAQ</a></li>
-                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-4 space-y-2.5 text-sm">
-                    <p class="font-mono text-xs uppercase tracking-wider text-zinc-500">Connect</p>
-                    <p>V Building, RTC Colony, Chengicherla, Hyderabad, Telangana</p>
-                    <p><a href="tel:+919392838272" class="text-white hover:underline">+91-9392838272</a></p>
-                    <p><a href="mailto:info@vanguritechnologies.com" class="hover:text-white transition-colors">info@vanguritechnologies.com</a></p>
-                    <div class="flex items-center space-x-4 pt-2 text-xs font-mono">
-                        <a href="https://github.com/saiganeshvg" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
-                        <a href="https://www.linkedin.com/in/saiganeshvg" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
-                        <a href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp</a>
-                    </div>
+                <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-ink">
+                    <a href="https://github.com/saiganeshvg" target="_blank" rel="noopener noreferrer" class="hover:text-rust-600 transition-colors">GitHub</a>
+                    <a href="https://www.linkedin.com/in/saiganeshvg" target="_blank" rel="noopener noreferrer" class="hover:text-rust-600 transition-colors">LinkedIn</a>
+                    <a href="https://wa.me/919392838272" target="_blank" rel="noopener noreferrer" class="hover:text-rust-600 transition-colors">WhatsApp</a>
+                    <a href="mailto:info@vanguritechnologies.com" class="hover:text-rust-600 transition-colors">Email</a>
                 </div>
             </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-3">
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-2">
                 <p>© 2026 Vanguri Technologies Pvt. Ltd. All rights reserved.</p>
-                <p class="font-mono">Hyderabad, Telangana, India</p>
+                <p>Built in Hyderabad, India.</p>
             </div>
         </div>
     </footer>
@@ -753,7 +832,7 @@
     <script>
         lucide.createIcons();
 
-        // 1. Mobile Navigation Toggle
+        // 1. Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIcon = document.getElementById('menu-icon');
@@ -772,7 +851,7 @@
             link.addEventListener('click', () => toggleMobileMenu(false));
         });
 
-        // 2. Toast & Clipboard Copy Helper
+        // 2. Toast & Clipboard Copy (iframe-safe execCommand)
         const toastEl = document.getElementById('toast');
         const toastText = document.getElementById('toast-text');
         let toastTimer = null;
@@ -802,66 +881,124 @@
             document.body.removeChild(tempInput);
         }
 
-        // 3. Service Scope Modal
+        // 3. Quick Project Planner Logic
+        const estState = {
+            type: 'Business Website',
+            weeks: '2–3 Weeks',
+            service: 'Web & Full-Stack Development',
+            note: 'Responsive design, custom domain + SSL, WhatsApp/email leads, and Google SEO basics.',
+            urgency: 'Within a month'
+        };
+
+        const estWeeksOut = document.getElementById('est-weeks-output');
+        const estNoteOut = document.getElementById('est-note-output');
+        const estWhatsAppBtn = document.getElementById('est-whatsapp-btn');
+
+        function renderEstimator() {
+            estWeeksOut.textContent = estState.weeks;
+            estNoteOut.textContent = estState.note;
+            const brief = `Hi Vanguri Technologies, I'm interested in a ${estState.type} (Target launch: ${estState.urgency}).`;
+            estWhatsAppBtn.href = `https://wa.me/919392838272?text=${encodeURIComponent(brief)}`;
+        }
+
+        document.querySelectorAll('#est-type-group .est-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#est-type-group .est-option').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                btn.setAttribute('aria-pressed', 'true');
+                estState.type = btn.dataset.type;
+                estState.weeks = btn.dataset.weeks;
+                estState.service = btn.dataset.service;
+                estState.note = btn.dataset.note;
+                renderEstimator();
+            });
+        });
+
+        document.querySelectorAll('#est-urgency-group .est-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#est-urgency-group .est-option').forEach(b => b.setAttribute('aria-pressed', 'false'));
+                btn.setAttribute('aria-pressed', 'true');
+                estState.urgency = btn.dataset.urgency;
+                renderEstimator();
+            });
+        });
+
+        renderEstimator();
+
+        function prefillAndScroll(serviceVal, customMsg) {
+            const serviceSelect = document.getElementById('service');
+            const messageEl = document.getElementById('message');
+            if (serviceVal) serviceSelect.value = serviceVal;
+            if (customMsg) messageEl.value = customMsg;
+            updateWhatsAppLink();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => document.getElementById('name').focus(), 450);
+        }
+
+        document.getElementById('est-use-form-btn').addEventListener('click', () => {
+            const msg = `Looking to build a ${estState.type}. Target launch timeline: ${estState.urgency}.`;
+            prefillAndScroll(estState.service, msg);
+        });
+
+        // 4. Service Modal
         const servicesData = [
             {
                 title: 'Web & Full-Stack Development',
-                timeline: 'Typical timeline: 2–6 weeks',
-                desc: 'We build responsive business websites, web portals, REST/GraphQL APIs, and full-stack platforms engineered for fast load times and easy maintenance.',
+                timeline: 'Typical delivery: 2–6 weeks',
+                desc: 'Fast, clean business websites, customer portals, and scalable full-stack web apps built to convert visitors and stay easy to maintain.',
                 deliverables: [
-                    'Responsive frontend, backend APIs & structured database design',
-                    'Admin dashboard, authentication & form/payment integrations',
-                    'Production hosting, SSL setup & SEO fundamentals'
+                    'Mobile-first responsive design & clean code',
+                    'Backend APIs, database & admin dashboard if needed',
+                    'Custom domain, SSL, and Google SEO setup'
                 ]
             },
             {
                 title: 'Mobile App Engineering',
-                timeline: 'Typical timeline: 4–8 weeks',
-                desc: 'Smooth Android and iOS applications connected to dependable cloud backends, designed for real-world everyday usage.',
+                timeline: 'Typical delivery: 4–8 weeks',
+                desc: 'Smooth Android and iOS applications engineered with Flutter or React Native, connected to real-time cloud backends.',
                 deliverables: [
-                    'Cross-platform or native mobile UI for Android & iOS',
-                    'Cloud API integration, push notifications & offline handling',
-                    'Play Store / App Store release build preparation'
-                ]
-            },
-            {
-                title: 'Cloud, Domains & Hosting Setup',
-                timeline: 'Typical timeline: 1–3 weeks',
-                desc: 'Reliable server deployments, custom domain DNS configuration, SSL certificates, and automated backup routines on AWS, Azure, or GCP.',
-                deliverables: [
-                    'Zero-downtime server setup or migration',
-                    'Custom domain DNS (A/CNAME) & HTTPS configuration',
-                    'Automated Git deployments & daily backup schedules'
+                    'Single codebase for Android & iOS',
+                    'OTP login, push notifications & live updates',
+                    'Google Play Store & Apple App Store release help'
                 ]
             },
             {
                 title: 'Custom Business Software',
-                timeline: 'Typical timeline: 4–10 weeks',
-                desc: 'Internal CRM, billing, inventory, and workflow management systems built around your exact business operations.',
+                timeline: 'Typical delivery: 4–10 weeks',
+                desc: 'Internal software for GST billing, inventory, staff attendance, or CRM built specifically around your workflow.',
                 deliverables: [
-                    'Role-based staff & manager permissions',
-                    'Custom invoice/report exports & audit logs',
-                    'Full source code handover & staff onboarding'
+                    'Role-based staff and manager permissions',
+                    'One-click PDF invoices & Excel/CSV reports',
+                    'Full code ownership & staff training'
                 ]
             },
             {
-                title: 'UI/UX & Interface Design',
-                timeline: 'Typical timeline: 1–3 weeks',
-                desc: 'Clear information architecture, wireframes, and clickable Figma prototypes focused on readability and effortless navigation.',
+                title: 'Cloud, Domains & Hosting',
+                timeline: 'Typical delivery: 3–10 days',
+                desc: 'Reliable server deployments, custom domain DNS & SSL configuration, GitHub/CI-CD automation, and scheduled backups.',
                 deliverables: [
-                    'User flows & low-fidelity wireframes',
+                    'AWS, GCP, Cloudflare, or GitHub Pages setup',
+                    'DNS (A/CNAME) & HTTPS security enforcement',
+                    'Automated daily backups & zero-downtime updates'
+                ]
+            },
+            {
+                title: 'UI/UX & Redesigns',
+                timeline: 'Typical delivery: 1–3 weeks',
+                desc: 'Turn an outdated website or confusing app into a clean, trustworthy product that feels effortless on mobile and desktop.',
+                deliverables: [
+                    'Clean page structure & clear messaging hierarchy',
                     'Interactive desktop & mobile prototypes',
-                    'Clean component library ready for development'
+                    'Developer-ready styling & components'
                 ]
             },
             {
-                title: 'Maintenance, APIs & Support',
+                title: 'Maintenance & API Integrations',
                 timeline: 'Flexible monthly or on-demand',
-                desc: 'Ongoing updates, third-party API integrations, security patches, and quick troubleshooting from our Hyderabad team.',
+                desc: 'Keep your existing software healthy with bug fixes, payment gateways, WhatsApp integrations, and direct Hyderabad support.',
                 deliverables: [
-                    'Bug fixes, security patches & dependency updates',
-                    'Payment gateway, WhatsApp & CRM API integrations',
-                    'Direct support via phone/WhatsApp (+91-9392838272)'
+                    'Razorpay, Stripe, or WhatsApp API integrations',
+                    'Security updates, speed fixes & backups',
+                    'Direct support on +91-9392838272'
                 ]
             }
         ];
@@ -882,7 +1019,7 @@
             const listEl = document.getElementById('modal-deliverables');
             listEl.innerHTML = item.deliverables.map(d => `
                 <li class="flex items-start space-x-2.5">
-                    <i data-lucide="check" class="w-4 h-4 text-forest shrink-0 mt-0.5"></i>
+                    <i data-lucide="check" class="w-4 h-4 text-rust-600 shrink-0 mt-0.5"></i>
                     <span>${d}</span>
                 </li>
             `).join('');
@@ -919,17 +1056,11 @@
         });
 
         document.getElementById('modal-quote-btn').addEventListener('click', () => {
-            const serviceSelect = document.getElementById('service');
-            if (selectedModalService) {
-                serviceSelect.value = selectedModalService;
-                updateWhatsAppLink();
-            }
             closeServiceModal();
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => document.getElementById('name').focus(), 400);
+            prefillAndScroll(selectedModalService);
         });
 
-        // 4. Minimalist FAQ Accordion
+        // 5. FAQ Accordion
         document.querySelectorAll('.faq-trigger').forEach(trigger => {
             trigger.addEventListener('click', () => {
                 const currentItem = trigger.closest('.faq-item');
@@ -939,7 +1070,7 @@
             });
         });
 
-        // 5. Inquiry Form Validation & Live WhatsApp Link
+        // 6. Validated Inquiry Form + WhatsApp Composer
         const inquiryForm = document.getElementById('inquiry-form');
         const feedbackBox = document.getElementById('form-feedback');
         const whatsappComposeLink = document.getElementById('whatsapp-compose-link');
@@ -973,14 +1104,14 @@
             if (message) {
                 errorEl.textContent = message;
                 errorEl.classList.remove('hidden');
-                inputEl.classList.remove('border-zinc-300');
+                inputEl.classList.remove('border-line');
                 inputEl.classList.add('border-red-500');
                 return false;
             }
             errorEl.textContent = '';
             errorEl.classList.add('hidden');
             inputEl.classList.remove('border-red-500');
-            inputEl.classList.add('border-zinc-300');
+            inputEl.classList.add('border-line');
             return true;
         }
 
@@ -992,9 +1123,9 @@
 
         function showFeedback(messageHtml, type) {
             feedbackBox.innerHTML = messageHtml;
-            feedbackBox.classList.remove('hidden', 'bg-forest-soft', 'border-forest/30', 'text-forest', 'bg-red-50', 'border-red-200', 'text-red-700');
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-red-50', 'border-red-200', 'text-red-700');
             if (type === 'success') {
-                feedbackBox.classList.add('bg-forest-soft', 'border-forest/30', 'text-forest');
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
             } else {
                 feedbackBox.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
             }
@@ -1006,7 +1137,7 @@
                 const vName = setFieldError(nameInput, errorName, nameInput.value.trim().length < 2 ? 'Please enter your name.' : '');
                 const vContact = setFieldError(contactInput, errorContact, !isValidContact(contactInput.value.trim()) ? 'Enter a valid email or 10-digit phone number.' : '');
                 const vService = setFieldError(serviceInput, errorService, !serviceInput.value.trim() ? 'Please select a service.' : '');
-                const vMessage = setFieldError(messageInput, errorMessage, messageInput.value.trim().length < 10 ? 'Please add a short description (at least 10 characters).' : '');
+                const vMessage = setFieldError(messageInput, errorMessage, messageInput.value.trim().length < 10 ? 'Please add a short note (at least 10 characters).' : '');
 
                 if (!vName || !vContact || !vService || !vMessage) {
                     showFeedback('Please check the highlighted fields below.', 'error');
@@ -1015,12 +1146,12 @@
 
                 const nameVal = nameInput.value.trim();
                 const serviceVal = serviceInput.value.trim();
-                const mailSubject = encodeURIComponent(`Inquiry: ${serviceVal} - ${nameVal}`);
+                const mailSubject = encodeURIComponent(`Project Inquiry: ${serviceVal} - ${nameVal}`);
                 const mailBody = encodeURIComponent(`Name: ${nameVal}\nContact: ${contactInput.value.trim()}\nService: ${serviceVal}\n\nMessage:\n${messageInput.value.trim()}`);
                 const mailtoHref = `mailto:info@vanguritechnologies.com?subject=${mailSubject}&body=${mailBody}`;
 
                 showFeedback(
-                    `<strong>Thanks, ${nameVal}.</strong> Your inquiry for <strong>${serviceVal}</strong> is ready—continue via <a href="${whatsappComposeLink.href}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">WhatsApp</a> or <a href="${mailtoHref}" class="underline font-semibold">Email</a>.`,
+                    `<strong>Thanks, ${nameVal}!</strong> Your note for <strong>${serviceVal}</strong> is ready—send it directly via <a href="${whatsappComposeLink.href}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">WhatsApp</a> or <a href="${mailtoHref}" class="underline font-semibold">Email</a>.`,
                     'success'
                 );
                 showToast('Inquiry ready to send');
